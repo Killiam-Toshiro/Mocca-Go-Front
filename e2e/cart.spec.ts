@@ -22,6 +22,10 @@ async function patchMenu(
 }
 
 test.describe('carrito', () => {
+  // Las pruebas de un mismo proyecto modifican el mismo producto del mock: van en orden
+  // (fullyParallel las correría a la vez y se pisarían el precio o la disponibilidad).
+  test.describe.configure({ mode: 'default' });
+
   test('un visitante arma su carrito, sobrevive a recargar y puede vaciarlo', async ({
     page,
   }, testInfo) => {

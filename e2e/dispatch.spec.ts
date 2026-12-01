@@ -66,6 +66,10 @@ const article = (page: Page, number: number) =>
   page.getByRole('article', { name: `Pedido #${String(number)}` });
 
 test.describe('repartidor', () => {
+  // Las pruebas de un mismo proyecto comparten repartidor y `scope` del mock (el beforeEach lo
+  // reinicia): van en orden; fullyParallel las correría a la vez y una vaciaría la cola de otra.
+  test.describe.configure({ mode: 'default' });
+
   test.beforeEach(async ({ request }, testInfo) => {
     const me = mine(testInfo.project.name);
     await request.post(`${MOCK}/__mock/dispatch`, {

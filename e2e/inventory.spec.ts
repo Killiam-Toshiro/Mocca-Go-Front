@@ -3,7 +3,11 @@ import { login, newCustomerSession } from './helpers';
 
 const MOCK = 'http://127.0.0.1:4010';
 
-/** Cada proyecto (escritorio y 360 px) corre en paralelo contra el mismo mock: productos distintos. */
+/**
+ * Cada proyecto (escritorio y 360 px) corre en paralelo contra el mismo mock: productos distintos,
+ * y distintos también de los que usan cart.spec (Latte, Mocca) y checkout.spec (Capuchino, Limonada,
+ * Jugo de naranja), para que agotar o mover saldo aquí no rompa esas pruebas.
+ */
 const PRODUCTS = {
   desktop: {
     soldOut: 'Espresso',
@@ -12,10 +16,10 @@ const PRODUCTS = {
     movesSku: 'CAF-AMER',
   },
   'mobile-360': {
-    soldOut: 'Latte',
-    soldOutSku: 'CAF-LATT',
-    moves: 'Mocca',
-    movesSku: 'CAF-MOCC',
+    soldOut: 'Chocolate caliente',
+    soldOutSku: 'BEB-CHOC',
+    moves: 'Té chai',
+    movesSku: 'BEB-CHAI',
   },
 } as const;
 
@@ -29,6 +33,10 @@ const row = (page: Page, name: string) =>
     .locator('xpath=ancestor::li[1]');
 
 test.describe('productos e inventario', () => {
+  // Las pruebas de un mismo proyecto mueven el saldo de los mismos productos y el beforeEach lo
+  // reinicia: van en orden (fullyParallel las correría a la vez y se pisarían el saldo).
+  test.describe.configure({ mode: 'default' });
+
   test.beforeEach(async ({ request }, testInfo) => {
     const p = mine(testInfo.project.name);
     for (const sku of [p.soldOutSku, p.movesSku])
