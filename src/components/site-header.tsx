@@ -7,11 +7,13 @@ import { ROLE_HOME, type Role } from '@/lib/auth/roles';
 export function SiteHeader({ role }: { role: Role | null }) {
   return (
     <header className="border-b bg-card">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+      {/* flex-wrap: en 360 px y con fuentes más anchas (p. ej. Linux sin Georgia/Segoe) los botones
+          bajan a otra línea en vez de desbordar la página horizontalmente. */}
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3">
         <Link href="/" aria-label="Mocca Go, inicio">
           <Logo />
         </Link>
-        <nav aria-label="Cuenta" className="flex items-center gap-2">
+        <nav aria-label="Cuenta" className="ml-auto flex items-center gap-2">
           {role ? (
             <Button asChild size="sm">
               <Link href={ROLE_HOME[role]}>Ir a mi panel</Link>
